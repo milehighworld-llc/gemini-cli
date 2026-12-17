@@ -60,7 +60,7 @@ jobs:
           name: 'repo_name'
           path: 'pr/'
       - name: 'Download the repo_name artifact'
-        uses: 'actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0' # ratchet:actions/download-artifact@v5
+        uses: 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c' # ratchet:actions/download-artifact@v8.0.1
         env:
           RUN_ID: "${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || github.run_id  }}"
         with:
@@ -115,7 +115,7 @@ jobs:
     if: "github.repository == 'google-gemini/gemini-cli' && always()"
     steps:
       - name: 'Set pending status'
-        uses: 'myrotvorets/set-commit-status-action@f8fea9c29cb8dfa48356169f4c79c5867a7036a1' # ratchet:myrotvorets/set-commit-status-action@master
+        uses: 'myrotvorets/set-commit-status-action@b374c10a0639fcecd00109b579be23e4878a9b5f' # ratchet:myrotvorets/set-commit-status-action@master
         if: "github.repository == 'google-gemini/gemini-cli' && always()"
         with:
           allowForks: 'true'
@@ -151,7 +151,7 @@ jobs:
           persist-credentials: false
 
       - name: 'Set up Node.js ${{ matrix.node-version }}'
-        uses: 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' # ratchet:actions-node@v4
+        uses: 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' # ratchet:actions-node@v7.0.0
         with:
           node-version: '${{ matrix.node-version }}'
 
@@ -197,7 +197,7 @@ jobs:
           persist-credentials: false
 
       - name: 'Set up Node.js 20.x'
-        uses: 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' # ratchet:actions-node@v4
+        uses: 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' # ratchet:actions-node@v7.0.0
         with:
           node-version: '20.x'
 
@@ -238,7 +238,7 @@ jobs:
           persist-credentials: false
 
       - name: 'Set up Node.js 20.x'
-        uses: 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' # ratchet:actions-node@v4
+        uses: 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' # ratchet:actions-node@v7.0.0
         with:
           node-version: '20.x'
           cache: 'npm'
@@ -321,7 +321,7 @@ jobs:
           fetch-depth: 0
 
       - name: 'Set up Node.js 20.x'
-        uses: 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' # ratchet:actions-node@v4
+        uses: 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' # ratchet:actions-node@v7.0.0
         with:
           node-version: '20.x'
 
@@ -395,7 +395,7 @@ jobs:
       - 'e2e'
     steps:
       - name: 'Set workflow status'
-        uses: 'myrotvorets/set-commit-status-action@f8fea9c29cb8dfa48356169f4c79c5867a7036a1' # ratchet:myrotvorets/set-commit-status-action@master
+        uses: 'myrotvorets/set-commit-status-action@b374c10a0639fcecd00109b579be23e4878a9b5f' # ratchet:myrotvorets/set-commit-status-action@master
         if: "github.repository == 'google-gemini/gemini-cli' && always()"
         with:
           allowForks: 'true'
